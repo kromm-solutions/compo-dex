@@ -1,16 +1,10 @@
 <div align="center">
 
-<!-- IMAGE 1 — LOGO / WORDMARK
-     Recomendado: un logo/wordmark "CompoDex" sobre fondo transparente (PNG/SVG).
-     Tamaño sugerido: ~480px de ancho. Estilo pixel-art / retro Pokédex encaja con la marca.
-     Ruta sugerida: ./public/brand/logo.png -->
 <img src="./public/brand/logo.png" alt="CompoDex UI" width="480" />
 
 # CompoDex UI
 
-**The best way to build your own Pokédex app.**
-
-A production-ready, domain-driven UI kit built on top of [shadcn/ui](https://ui.shadcn.com), designed to handle complex Pokémon data with speed, consistency, and full customization.
+A [shadcn/ui](https://ui.shadcn.com) component registry for building Pokémon interfaces. It includes components for types, sprites, cards, stats, search, and filtering.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react)](https://react.dev)
@@ -22,10 +16,6 @@ A production-ready, domain-driven UI kit built on top of [shadcn/ui](https://ui.
 
 </div>
 
-<!-- IMAGE 2 — HERO / SCREENSHOT PRINCIPAL
-     Recomendado: captura ancha (16:9) de la landing o del demo /pokedex en acción.
-     Es la imagen que más vende el proyecto: que se vean cards, badges de tipo y sprites a color.
-     Tamaño sugerido: 1280x720. Ruta sugerida: ./public/brand/hero.png -->
 <p align="center">
   <img src="./public/brand/hero.png" alt="CompoDex UI — Pokédex demo" width="100%" />
 </p>
@@ -44,13 +34,22 @@ CompoDex solves this with a set of composable, Pokémon-aware primitives:
 - 🧩 **Composition** — Small, reusable building blocks with a shared, predictable API.
 - 📖 **Open Code** — You install the real source. Read it, customize it, own it.
 - 🛠️ **Developer Experience** — TypeScript-first, consistent patterns, Tailwind-ready.
-- 🚀 **Production Ready** — Built for real apps, not just demos.
 
 ---
 
 ## Installation
 
-CompoDex is distributed as a [shadcn registry](https://ui.shadcn.com/docs/registry). Add any component to your own project with a single command — the source lands directly in your codebase.
+CompoDex is distributed as a [shadcn registry](https://ui.shadcn.com/docs/registry). Add any component to your own project into an existing shadcn project with Tailwind CSS. Add the CompoDex namespace to the `registries` field in your project's `components.json`:
+
+```json
+{
+  "registries": {
+    "@compodex": "https://compodex.netlify.app/r/{name}.json"
+  }
+}
+```
+
+Keep any existing registry entries. Then run the commands for the components you want to install.
 
 ```bash
 # Add the Pokémon type color theme (recommended first)
@@ -90,45 +89,16 @@ export function Charizard() {
 | --- | --- |
 | **Pokemon Type Colors** | A theme that adds `--color-type-*` tokens for all 20+ Pokémon types, generating utilities like `bg-type-fire`, `text-type-grass`, `border-type-water`. |
 | **Badge Type** | A badge displaying a Pokémon type with per-type colors and `solid`, `soft`, `outline`, and `ghost` variants. |
-| **Pokemon Card** | A card surface tinted by primary/secondary types, with gradient dual-type backgrounds and a `mega` variant. |
+| **Pokemon Card** | A card surface tinted by primary/secondary types, with gradient dual-type backgrounds. |
 | **Pokemon Sprite** | An avatar-style sprite with image, fallback, badge, group, and group-count parts. |
 | **Pokemon Stat** | Base-stat rows (HP, Attack, Defense…) on shadcn `Field` + `Progress`, with per-stat colors and composable parts. |
 | **Pokedex** | Controllable Pokédex primitives: search, domain filters, incremental pagination, `renderItem` collections, empty state, and counts. Bring your own data. |
-
-<!-- IMAGE 3 — GALERÍA DE COMPONENTES
-     Recomendado: un "board" tipo grid mostrando cada componente aislado
-     (un BadgeType de cada variante, una PokemonCard mono y dual-type, sprites, una fila de stats).
-     Ideal generarlo como una sola imagen ancha o como mini-capturas por componente.
-     Tamaño sugerido: 1280px ancho. Ruta sugerida: ./public/brand/components.png -->
-<p align="center">
-  <img src="./public/brand/components.png" alt="CompoDex components overview" width="100%" />
-</p>
-
-<details>
-<summary><b>See dual-type card variants</b></summary>
-
-<!-- IMAGE 4 — DETALLE DUAL-TYPE (opcional, dentro del details)
-     Recomendado: captura/gif mostrando una PokemonCard cambiando de tipo primario/secundario
-     y el gradiente actualizándose. Ruta sugerida: ./public/brand/card-dual-type.gif -->
-<p align="center">
-  <img src="./public/brand/card-dual-type.gif" alt="Dual-type gradient cards" width="600" />
-</p>
-
-</details>
 
 ---
 
 ## The Pokédex block in action
 
-The `Pokedex` primitive composes everything — search, type filters, pagination and your own data fetching — into a full collection experience.
-
-<!-- IMAGE 5 — GIF DEL DEMO COMPLETO
-     Recomendado: un GIF corto (8-15s) grabando /pokedex: escribir en la búsqueda,
-     filtrar por tipo, hacer scroll/cargar más. El GIF es lo que más engancha en un README.
-     Tamaño sugerido: 1000px ancho, peso < 10MB. Ruta sugerida: ./public/brand/pokedex-demo.gif -->
-<p align="center">
-  <img src="./public/brand/pokedex-demo.gif" alt="Pokédex search and filter demo" width="100%" />
-</p>
+The [live demo](https://compodex.netlify.app/pokedex) combines search, type filters, incremental pagination, and data fetching.
 
 ---
 
@@ -138,7 +108,7 @@ This repository is both the **component library** and its **documentation site**
 
 ### Requirements
 
-- Node.js **18.18+**
+- Node.js **20.9+**
 - [pnpm](https://pnpm.io)
 
 ### Setup
@@ -228,10 +198,6 @@ CompoDex is built on top of:
 - [Radix UI](https://www.radix-ui.com) — MIT License
 
 <div align="center">
-
-<!-- IMAGE 6 — FOOTER / BANNER DE CIERRE (opcional)
-     Recomendado: un banner delgado tipo "Built with ❤️ for trainers"
-     o un sprite pequeño. Da un cierre con personalidad. Ruta: ./public/brand/footer.png -->
 
 **[Documentation](https://compodex.netlify.app/docs/introduction) · [Demo](https://compodex.netlify.app/pokedex)**
 
